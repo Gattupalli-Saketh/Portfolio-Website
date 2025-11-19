@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saketh Gattupalli | Data Scientist & Researcher</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Academic Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bg: "#000000",
+                        surface: "#0a0a0a",
+                        border: "#1f1f1f",
+                        textMain: "#ededed",
+                        textMuted: "#888888",
+                        accent: "#3b82f6",     /* Professional Blue */
+                        accentDim: "rgba(59, 130, 246, 0.1)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: var(--bg);
+            color: var(--textMain);
+            overflow-x: hidden;
+        }
+
+        /* Neural Net Canvas */
+        #network-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4; /* Subtle */
+        }
+
+        /* Minimal Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+        /* Research Card */
+        .research-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .research-card:hover {
+            border-color: var(--textMuted);
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Paper/Badge Style */
+        .tag-badge {
+            background: var(--accentDim);
+            color: #60a5fa;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+    <!-- 2D Neural Network Background -->
+    <canvas id="network-canvas"></canvas>
+
+    <!-- Minimal Navigation -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="#" class="text-xl font-semibold tracking-tight hover:text-white transition-colors">Gattupalli<span class="text-blue-500">.Research</span></a>
+            
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="#about" class="hover:text-white transition-colors">Overview</a>
+                <a href="#competencies" class="hover:text-white transition-colors">Competencies</a>
+                <a href="#papers" class="hover:text-white transition-colors">Projects & Papers</a>
+            </div>
+
+            <div class="flex gap-4">
+                <a href="https://github.com/Gattupalli-Saketh" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-lg"></i></a>
+                <a href="https://www.linkedin.com/in/sakethgattupalli/" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-lg"></i></a>
+                <a href="https://x.com/sakethgattupal7" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-x-twitter text-lg"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="min-h-screen flex items-center pt-20">
+        <div class="max-w-4xl mx-auto px-6 w-full">
+            
+            <div class="fade-in mb-4">
+                <span class="font-mono text-blue-400 text-sm tracking-wider">DATA SCIENTIST & RESEARCHER</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-8 fade-in">
+                Saketh Gattupalli
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-400 max-w-2xl font-light leading-relaxed mb-10 fade-in">
+                Uncovering insights through <span class="text-white font-normal">Machine Learning</span>, probabilistic modeling, and advanced data analytics. 
+                Focusing on reproducible research and scalable AI architectures.
+            </p>
+
+            <div class="flex flex-wrap gap-4 fade-in font-mono text-sm">
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i class="fas fa-database text-blue-500"></i> Data Engineering
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i class="fas fa-brain text-blue-500"></i> Deep Learning
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i class="fas fa-scroll text-blue-500"></i> Research Papers
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competencies / Skills -->
+    <section id="competencies" class="py-24 border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="research-card p-8 fade-in">
+                    <div class="w-10 h-10 flex items-center justify-center border border-white/10 rounded mb-6">
+                        <i class="fas fa-project-diagram text-blue-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3 text-white">Machine Learning</h3>
+                    <ul class="space-y-2 text-sm text-gray-400 font-mono">
+                        <li>• Predictive Modeling</li>
+                        <li>• Neural Networks (PyTorch)</li>
+                        <li>• Computer Vision</li>
+                        <li>• NLP & Transformers</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="research-card p-8 fade-in" style="transition-delay: 100ms;">
+                    <div class="w-10 h-10 flex items-center justify-center border border-white/10 rounded mb-6">
+                        <i class="fas fa-chart-bar text-blue-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3 text-white">Data Analysis</h3>
+                    <ul class="space-y-2 text-sm text-gray-400 font-mono">
+                        <li>• Statistical Inference</li>
+                        <li>• Data Visualization</li>
+                        <li>• Feature Engineering</li>
+                        <li>• Python / Pandas / NumPy</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="research-card p-8 fade-in" style="transition-delay: 200ms;">
+                    <div class="w-10 h-10 flex items-center justify-center border border-white/10 rounded mb-6">
+                        <i class="fas fa-book text-blue-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3 text-white">Research</h3>
+                    <ul class="space-y-2 text-sm text-gray-400 font-mono">
+                        <li>• Paper Implementation</li>
+                        <li>• Model Optimization</li>
+                        <li>• Literature Review</li>
+                        <li>• Technical Writing</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects / GitHub Section -->
+    <section id="papers" class="py-24 border-t border-white/5 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12 fade-in">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Research & Projects</h2>
+                    <p class="text-gray-500 font-mono text-sm">Selected repositories from GitHub</p>
+                </div>
+                <!-- GitHub Stats -->
+                <div id="github-stats" class="hidden md:flex gap-6 font-mono text-xs text-gray-500">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Content injected via JS -->
+                <div class="col-span-full py-20 text-center text-gray-500 font-mono">
+                    Loading research data...
+                </div>
+            </div>
+
+            <div class="mt-12 text-center fade-in">
+                <a href="https://github.com/Gattupalli-Saketh?tab=repositories" target="_blank" class="text-sm font-mono text-gray-400 hover:text-white border-b border-transparent hover:border-white pb-1 transition-all">
+                    View Complete Library <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center text-gray-600 text-sm font-mono">
+        <p>&copy; <span id="year"></span> Saketh Gattupalli. Data Science & ML Research.</p>
+    </footer>
+
+    <script>
+        // --- 1. NEURAL NETWORK CANVAS (2D) ---
+        // A classy, lightweight node-connector animation
+        const initNetworkCanvas = () => {
+            const canvas = document.getElementById('network-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            // Configuration
+            const particleCount = 60; // Low count for elegance
+            const connectionDistance = 150;
+            const mouseDistance = 200;
+
+            // Resize
+            const resize = () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            };
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Particle Class
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.5; // Slow movement
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                    this.size = Math.random() * 1.5 + 0.5;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    // Bounce
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                }
+
+                draw() {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Init Particles
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            // Mouse Tracking
+            let mouse = { x: null, y: null };
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.x;
+                mouse.y = e.y;
+            });
+
+            // Animation Loop
+            const animate = () => {
+                ctx.clearRect(0, 0, width, height);
+                
+                particles.forEach((p, index) => {
+                    p.update();
+                    p.draw();
+
+                    // Connect particles
+                    for (let j = index; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const distance = Math.sqrt(dx*dx + dy*dy);
+
+                        if (distance < connectionDistance) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(100, 100, 100, ${1 - distance/connectionDistance})`; // Grey lines
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Connect to mouse (Interactive)
+                    if (mouse.x) {
+                        const dx = p.x - mouse.x;
+                        const dy = p.y - mouse.y;
+                        const distance = Math.sqrt(dx*dx + dy*dy);
+                        if (distance < mouseDistance) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(59, 130, 246, ${0.2 * (1 - distance/mouseDistance)})`; // Blue hint
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    }
+                });
+                requestAnimationFrame(animate);
+            };
+            animate();
+        };
+
+        // --- 2. GITHUB DATA FETCHING ---
+        const fetchGitHubData = async () => {
+            const username = 'Gattupalli-Saketh';
+            
+            try {
+                // User Stats
+                const userRes = await fetch(`https://api.github.com/users/${username}`);
+                const userData = await userRes.json();
+                
+                // Render Stats
+                const statsEl = document.getElementById('github-stats');
+                if(statsEl) {
+                    statsEl.innerHTML = `
+                        <span><i class="fas fa-code-branch mr-2"></i>${userData.public_repos} Repositories</span>
+                        <span><i class="fas fa-users mr-2"></i>${userData.followers} Followers</span>
+                    `;
+                }
+
+                // Repos
+                const repoRes = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&direction=desc`);
+                const repos = await repoRes.json();
+                
+                // Logic: Prefer repos with "ML", "Data", "Paper", "Analysis" in name or description
+                // Otherwise just show recent ones. 
+                const relevantRepos = repos
+                    .filter(r => !r.fork)
+                    .slice(0, 6); // Just take top 6 recent for now
+
+                const grid = document.getElementById('projects-grid');
+                grid.innerHTML = relevantRepos.map((repo, idx) => {
+                    const date = new Date(repo.updated_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+                    const lang = repo.language || "Data";
+                    
+                    return `
+                    <a href="${repo.html_url}" target="_blank" class="research-card p-6 group fade-in block" style="transition-delay: ${idx * 50}ms">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="font-mono text-xs text-blue-400 border border-blue-400/20 px-2 py-1 rounded">
+                                ${lang}
+                            </div>
+                            <span class="text-gray-600 text-xs font-mono">${date}</span>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-gray-100 mb-2 group-hover:text-blue-400 transition-colors">
+                            ${repo.name}
+                        </h3>
+                        
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 h-16 overflow-hidden">
+                            ${repo.description || "Research code and notebooks for this project."}
+                        </p>
+
+                        <div class="flex items-center gap-4 text-xs text-gray-500 font-mono border-t border-white/5 pt-4">
+                            <span class="flex items-center gap-1">
+                                <i class="far fa-star"></i> ${repo.stargazers_count}
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-code-branch"></i> ${repo.forks_count}
+                            </span>
+                            <span class="ml-auto text-gray-600 group-hover:text-white transition-colors">
+                                View Code <i class="fas fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    </a>
+                    `;
+                }).join('');
+
+                triggerScrollReveal();
+
+            } catch (e) {
+                console.error("GitHub Error", e);
+            }
+        };
+
+        // --- 3. ANIMATION UTILS ---
+        const triggerScrollReveal = () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        };
+
+        // --- INIT ---
+        window.addEventListener('load', () => {
+            initNetworkCanvas();
+            triggerScrollReveal();
+            fetchGitHubData();
+            document.getElementById('year').innerText = new Date().getFullYear();
+        });
+
+    </script>
+</body>
+</html>
